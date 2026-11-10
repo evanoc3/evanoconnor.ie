@@ -20,6 +20,15 @@ docker build -t "evanoconnor.ie" .;
 fly deploy --local-only;
 ```
 
+### Workflow
+
+1. Cut a branch from `main`,
+2. Make changes/commits to the branch,
+3. Create a PR from the branch,
+4. The 'CI' Github Actions workflow will be triggered as a status check on the PR automatically, make sure it passes,
+5. Squash merge the PR into `main`,
+6. The 'Deploy' Github Actions workflow will be triggered by the commit to `main`.
+
 
 ## Tools, Dependencies, & Services
 
