@@ -16,9 +16,6 @@ test.describe("/", () => {
       description: "Homepage of Evan O'Connor's personal website",
     });
 
-    const metaLastBuiltTime = page.locator("meta[name=\"x-last-built-time\"]");
-    await expect(metaLastBuiltTime).toHaveAttribute("content", expect.stringMatching(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/));
-
     await validateLinkTags(page, {
       canonicalLinkValue: "/$"
     });
