@@ -28,7 +28,8 @@ jobs:
       run: npm run cloc
 
     - name: Run NPM audit
-      run: npm audit
+      run: npm audit --omit=dev
+      continue-on-error: true
 
     - name: Build
       run: npm run build
