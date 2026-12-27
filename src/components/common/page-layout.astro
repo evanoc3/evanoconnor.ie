@@ -1,6 +1,5 @@
 ---
 import RequiresJs from "#/components/common/requires-js.astro";
-import { lastBuildTime } from "#/utils/date-utils.ts";
 
 
 interface Props {
@@ -24,7 +23,7 @@ const pageTitle = Astro.site?.hostname
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
+    <meta charset="utf-8" />
     <meta name="author" content="Evan O'Connor" />
     {
       Astro.props.description && (
@@ -37,7 +36,6 @@ const pageTitle = Astro.site?.hostname
       )
     }
     <meta name="viewport" content={viewport} />
-    <meta name="x-last-built-time" content={lastBuildTime} />
     <title> { pageTitle } </title>
     {
       Astro.site && (
@@ -45,15 +43,18 @@ const pageTitle = Astro.site?.hostname
       )
     }
     {
-      import.meta.env.PROD &&
-      Astro.site && (
+      import.meta.env.PROD && Astro.site && (
         <link rel="sitemap" href="/sitemap-index.xml" />
       )
     }
     {
-      import.meta.env.PROD &&
-      import.meta.env.PUBLIC_UMAMI_WEBSITE_ID && (
-        <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id={import.meta.env.PUBLIC_UMAMI_WEBSITE_ID}></script>
+      import.meta.env.PROD && import.meta.env.PUBLIC_UMAMI_WEBSITE_ID && (
+        <script 
+          is:inline
+          defer
+          src="https://cloud.umami.is/script.js"
+          data-website-id={import.meta.env.PUBLIC_UMAMI_WEBSITE_ID}
+        ></script>
       )
     }
     <slot name="head"></slot>
