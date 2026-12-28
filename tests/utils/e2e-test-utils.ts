@@ -9,7 +9,7 @@ type validateMetaTagsOptions = Partial<{
 export async function validateMetaTags(page: Page, opts?: validateMetaTagsOptions): Promise<void> {
   // charset
   const metaCharset = page.locator("meta[charset]");
-  await expect(metaCharset).toHaveAttribute("charset", "UTF-8");
+  await expect(metaCharset).toHaveAttribute("charset", "utf-8");
 
   // viewport
   const metaViewport = page.locator("meta[name=\"viewport\"]");

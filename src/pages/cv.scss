@@ -1,0 +1,106 @@
+@use "breakpoints";
+@use "mixins";
+
+$light-theme-colours: (
+  --badge-background-colour: #e1e1e1,
+  --badge-background-hover-colour: #c4c4c4,
+  --button-secondary-background-hover-colour: rgba(0,0,0, 0.15),
+  --button-secondary-text-colour: #4e4e4e,
+  --button-secondary-text-hover-colour: #333,
+  --header-text-colour: #333,
+  --link-text-colour: #6a6a6a,
+  --link-text-hover-colour: #333,
+  --page-background-primary-colour: white,
+  --page-background-secondary-colour: #ddd,
+  --section-header-line-colour: #969696,
+  --section-header-text-colour: #717171,
+  --shadow-colour: rgba(0,0,0, 0.1),
+  --text-primary-colour: #333,
+  --text-secondary-colour: #4e4e4e,
+);
+
+@include mixins.reset;
+@include mixins.theme-vars(
+  $light-theme-colours: $light-theme-colours,
+  $dark-theme-colours: (
+    --badge-background-colour: #27272a,
+    --badge-background-hover-colour: #3f3f46,
+    --button-secondary-background-hover-colour: #27272a,
+    --button-secondary-text-colour: #a1a1aa,
+    --button-secondary-text-hover-colour: #f4f4f5,
+    --header-text-colour: #f4f4f5,
+    --link-text-colour: #a1a1aa,
+    --link-text-hover-colour: #f4f4f5,
+    --page-background-primary-colour: #18181b,
+    --page-background-secondary-colour: #09090b,
+    --section-header-line-colour: #3f3f46,
+    --section-header-text-colour: #a1a1aa,
+    --shadow-colour: rgba(0,0,0, 0.5),
+    --text-primary-colour: #d4d4d8,
+    --text-secondary-colour: #a1a1aa,
+  )
+);
+
+@media only print {
+  @include mixins.theme-vars(
+    $light-theme-colours: $light-theme-colours,
+    $dark-theme-colours: $light-theme-colours
+  );
+}
+
+body {
+  --transition-duration: calc(1s / 3);
+
+  @include mixins.optimize-for-text;
+}
+
+#secondary-buttons-row-container {
+  display: none;
+}
+
+p {
+  color: var(--text-primary-colour);
+}
+
+@page {
+  margin: 0;
+  size: A4;
+}
+
+@media only screen {
+  body {
+    background-color: var(--page-background-primary-colour);
+  }
+
+  main {
+    margin: 0 auto 1.5rem;
+    padding: 1.5rem;
+    width: 100%;
+  }
+
+  #secondary-buttons-row-container {
+    display: block;
+  }
+}
+
+@media only print, only screen and (min-width: breakpoints.$A4) {
+  main {
+    height: 297mm;
+    padding: 1.5cm;
+    width: 210mm;
+  }
+}
+
+@media only screen and (min-width: breakpoints.$A4) {
+  body {
+    background-color: var(--page-background-secondary-colour);
+    height: auto;
+    padding-bottom: 1in;
+  }
+
+  main {
+    background-color: var(--page-background-primary-colour);
+    box-shadow: 0 0 1rem var(--shadow-colour);
+    margin: 0 auto;
+  }
+}

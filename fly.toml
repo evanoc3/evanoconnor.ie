@@ -4,7 +4,7 @@
 #
 
 app = "evanoconnor-ie"
-primary_region = "ams"
+primary_region = "fra"
 
 [http_service]
   internal_port = 80

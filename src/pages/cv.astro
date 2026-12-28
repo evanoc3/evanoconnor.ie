@@ -10,91 +10,10 @@ import ExperienceListItem from "#/components/cv/experience-list-item.astro";
 import HeroCell from "#/components/cv/hero-cell.astro";
 import SecondaryButtonsRow from "#/components/cv/secondary-buttons-row.astro";
 import Section from "#/components/cv/section.astro";
+
+import "./cv.scss";
 ---
 
-
-<style lang="scss">
-  @use "breakpoints";
-  @use "mixins";
-
-  @include mixins.reset($isAstroStyle: true);
-  @include mixins.theme-vars(
-    $light-theme-colours: (
-      --badge-background-colour: #e1e1e1,
-      --badge-background-hover-colour: #c4c4c4,
-      --button-secondary-background-hover-colour: rgba(0,0,0, 0.15),
-      --button-secondary-text-colour: #4e4e4e,
-      --button-secondary-text-hover-colour: #333,
-      --header-text-colour: #333,
-      --link-text-colour: #6a6a6a,
-      --link-text-hover-colour: #333,
-      --page-background-primary-colour: white,
-      --page-background-secondary-colour: #ddd,
-      --section-header-line-colour: #969696,
-      --section-header-text-colour: #717171,
-      --shadow-colour: rgba(0,0,0, 0.1),
-      --text-primary-colour: #333,
-      --text-secondary-colour: #4e4e4e,
-    ),
-    $dark-theme-colours: (
-      --badge-background-colour: #d1d1d1,
-      --button-secondary-text-colour: #ddd,
-      --button-secondary-text-hover-colour: white,
-      --page-background-primary-colour: #eee,
-      --page-background-secondary-colour: #181818
-    )
-  );
-
-  body {
-    --transition-duration: calc(1s / 3);
-
-    @include mixins.optimize-for-text;
-  }
-
-  @media only screen and (min-width: breakpoints.$A4) {
-    body {
-      background-color: var(--page-background-secondary-colour);
-    }
-  }
-  
-  #secondary-buttons-row-container {
-    display: none;
-  }
-
-  p {
-    color: var(--primary-text-colour);
-  }
-  
-  @media only print {
-    @page {
-      margin: 1.5cm;
-      size: A4;
-    }
-  }
-
-  @media only screen {
-    main {
-      margin: 0 auto 1.5rem;
-      padding: 1.5rem;
-      width: 100%;
-    }
-
-    #secondary-buttons-row-container {
-      display: block;
-    }
-  }
-
-  @media (min-width: breakpoints.$A4) {
-    main {
-      background-color: var(--page-background-primary-colour);
-      box-shadow: 0 0 1rem var(--shadow-colour);
-      height: 297mm;
-      margin: 0 auto 1in;
-      padding: 1.5cm;
-      width: 210mm;
-    }
-  }
-</style>
 
 <PageLayout
   title="CV"
